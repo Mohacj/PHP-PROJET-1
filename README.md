@@ -33,7 +33,7 @@ Projet BTS SIO – partie 1 (PHP procédural, PDO, sessions).
    et les données de test. Il peut être relancé : il repart de zéro à chaque import.
 
 4. **Vérifier la connexion** (seulement si votre MySQL n'utilise pas `root` sans mot de passe) :
-   modifier l'utilisateur et le mot de passe dans `inc/connexion.php`.
+   modifier l'utilisateur et le mot de passe dans `inc/bdd.php`.
 
 5. **Ouvrir l'application** : http://localhost/todo-list/
 
@@ -55,7 +55,7 @@ todo-list/
 │   └── style.css      feuille de style
 └── inc/               fichiers inclus par les pages
     ├── demarrage.php  session, erreurs masquées, chargement des fichiers ci-dessous
-    ├── connexion.php  connexion PDO à la base
+    ├── bdd.php        connexion PDO à la base
     ├── fonctions.php  fonctions utilitaires (échappement, messages…)
     ├── requetes.php   toutes les requêtes SQL, dans des fonctions
     ├── entete.php     début du gabarit HTML et menu
