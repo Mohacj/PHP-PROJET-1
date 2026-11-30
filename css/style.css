@@ -1,0 +1,42 @@
+/* ===== Couleurs : change-les ici, tout le site suit ===== */
+:root {
+    --principale: #2E5597;   /* bleu du menu et des titres */
+    --fond: #f4f6fa;         /* gris très clair de la page */
+    --texte: #222;
+}
+
+/* ===== Page entière ===== */
+body {
+    margin: 0;                          /* enlève la marge blanche par défaut du navigateur */
+    font-family: Arial, sans-serif;
+    background: var(--fond);
+    color: var(--texte);
+}
+
+/* ===== En-tête : bandeau bleu avec le titre et le menu côte à côte ===== */
+header {
+    background: var(--principale);
+    color: white;
+    padding: 10px 20px;
+    display: flex;                      /* met le h1 et le nav sur la même ligne */
+    justify-content: space-between;     /* titre à gauche, menu à droite */
+    align-items: center;
+}
+header h1 { margin: 0; font-size: 1.4em; }
+
+/* ===== Menu : liste horizontale, sans puces ===== */
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 15px; }
+nav a { color: white; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+
+/* ===== Contenu : centré, largeur limitée, fond blanc ===== */
+main {
+    max-width: 900px;
+    margin: 20px auto;                  /* auto à gauche et à droite = centré */
+    padding: 20px;
+    background: white;
+    border-radius: 6px;
+}
+
+/* ===== Pied de page ===== */
+footer { text-align: center; color: #777; font-size: 0.9em; padding: 15px; }
