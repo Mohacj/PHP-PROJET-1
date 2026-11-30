@@ -1,3 +1,5 @@
+CREATE DATABASE IF NOT EXISTS todo_list CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;g
+USE todo_list;
 DROP TABLE IF EXISTS tache;
 DROP TABLE IF EXISTS liste;
 DROP TABLE IF EXISTS utilisateur;
