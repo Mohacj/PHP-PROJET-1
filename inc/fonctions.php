@@ -8,11 +8,11 @@ function e( string $text) : string // on dit e pour escape , donc echaper le tex
 
 function utilisateur_connecte(): ?array
 {
-    if (isset($_SESSION['utilisateur']))    // ou return $_SESSION['utilisateur'] ?? inconnu; (ia)
+    if (isset($_SESSION['utilisateur']))    // ou return $_SESSION['utilisateur'] ?? null; (ia)
         {
         return $_SESSION['utilisateur'];    
     }else {
-        return 'inconnu';
+        return null;
     }
 }
 

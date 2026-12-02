@@ -24,12 +24,12 @@ $messages = recuperer_messages();
                     <?php else: ?>
                         <li><a href="connexion.php">Connexion</a></li>
                         <li><a href="inscription.php">Inscription</a></li>
-                    <?php endif;; ?>
+                    <?php endif; ?>
                 </ul>
             </nav>      
         </header>
         <main> 
             <?php foreach ($messages as $message): ?>
-                <p><?= e($message['identifiant']) ?></p>
+                <p><?= e($message['texte']) ?></p>
             <?php endforeach; ?>
 
