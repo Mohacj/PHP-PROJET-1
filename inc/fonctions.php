@@ -30,8 +30,10 @@ function recuperer_messages(): array
 
 function exiger_connexion(): void 
 {
-    if (utilisateur_connecte === 'innconu')
+    if (utilisateur_connecte() === null)
         {
-            ajouter_message()
+            ajouter_message('erreur', 'Connectez vous pour acceder a la page.');
+            header('Location: connexion.php');
+            exit;
         }
 }
