@@ -1,11 +1,12 @@
 <?php declare(strict_types=1);
 require_once __DIR__ . '/inc/demarrage.php';
+$erreurs = [];
+$identifiant = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' ) {
     $identifiant = trim($_POST["identifiant"] ?? '');
     $mdp = $_POST["mdp"] ?? '';
 
-    $erreurs = [];
 
     if ($identifiant === '') {
         $erreurs[] = "L'identifiant est obligatoire.";
@@ -32,10 +33,13 @@ require __DIR__ . '/inc/entete.php';
 
 ?>
 <h1>Inscription</h1>
+<?php foreach ($erreurs as $erreur): ?>
+    <p><?= e($erreur) ?></p>
+<?php endforeach; ?>
 <form method="post">
     <label>
         Identifiant
-        <input type="text" name="identifiant" value required>
+        <input type="text" name="identifiant" value="<?= e($identifiant) ?>" required>
     </label>
     <label>
         Mot de passe (8 caractères minimum)

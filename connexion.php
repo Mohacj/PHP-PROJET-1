@@ -7,18 +7,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $identifiant = trim($_POST['identifiant'] ?? '');
     $mdp = $_POST['mdp'] ?? '';
 
-    $utilistaeur = trouver_utilisateur($pdo, $identifiant);
+    $utilisateur = trouver_utilisateur($pdo, $identifiant);
 
-    if ($utilistaeur === false || !password_verify($mdp, $utilisateur['mdp_hash'])) {
+    if ($utilisateur === false || !password_verify($mdp, $utilisateur['mdp_hash'])) {
         $erreurs[] = 'Identifiant ou mot de passe incorrect.';
     } else {
         session_regenerate_id(true);
         $_SESSION['utilisateur'] = [
-            id => $utilisateur['id'],
+            'id' => $utilisateur['id'],
             'identifiant' => $utilisateur['identifiant'],
         ];
-        ajouter_message('succes', 'Vous etes connecté.')
-        header('location: index.php')
+        ajouter_message('succes', 'Vous êtes connecté.');
+        header('Location: index.php');
         exit;
     }
 }
@@ -37,7 +37,7 @@ require __DIR__ . '/inc/entete.php';
     </label>
     <label>
         Mot de passe : 
-        <input type="password" name="mdp" minlength="8" required>
+        <input type="password" name="mdp">
     </label>
     <button type="submit">Me connecter</button>
 </form>

@@ -8,23 +8,21 @@ $liste_id = (int) ($_GET['id'] ?? 0);
 $liste = trouver_liste($pdo, $liste_id, $utilisateur['id']);
 
 if ($liste === false) {
-    http_response_code(404);
-    require __DIR__.'/inc/entete.php';
-    echo '<h1>Liste introuvable</h1>';
-    echo '<p><a href="listes.php">Retour à mes listes</a></p>';
-    require __DIR__ .'/inc/pied.php';
-    exit;
+    afficher_introuvable('Liste introuvable');
 }
 
-$taches = trouver_taches($pdo, $liste_id);
+$libelles_priorite = libelles_priorite();
+$libelles_statut = libelles_statut();
 
-$libelles_priorite = ['basse' => 'Basse', 'normale' => 'Normale', 'haute' => 'Haute'];
-$libelles_statut = ['a_faire' => 'À faire', 'en_cours' => 'En cours', 'terminee' => 'Terminée'];
+$taches = trouver_taches($pdo, $liste_id);
 
 require __DIR__ . '/inc/entete.php';
 ?>
 <h1><?= e($liste['nom']) ?></h1>
-<p><a href="listes.php">← Retour à mes listes</a></p>
+<p>
+    <a href="listes.php">← Retour à mes listes</a>
+    · <a href="tache-ajouter.php?liste=<?= e((string) $liste_id) ?>">Ajouter une tâche</a>
+</p>
 
 <?php if ($taches === []): ?>
     <p>Cette liste ne contient aucune tâche.</p>
@@ -33,8 +31,9 @@ require __DIR__ . '/inc/entete.php';
         <tr>
             <th>Titre</th>
             <th>Priorité</th>
-            <th>Statut</th>
             <th>Échéance</th>
+            <th>Statut</th>
+            <th>Actions</th>
         </tr>
         <?php foreach ($taches as $tache): ?>
             <tr>
@@ -42,11 +41,27 @@ require __DIR__ . '/inc/entete.php';
                     <?= e($tache['titre']) ?>
                     <?php if ($tache['description'] !== null): ?>
                         <br><small><?= e($tache['description']) ?></small>
-                        <?php endif; ?>
-                                       </td>
+                    <?php endif; ?>
+                </td>
                 <td><?= e($libelles_priorite[$tache['priorite']]) ?></td>
-                <td><?= e($libelles_statut[$tache['statut']]) ?></td>
                 <td><?= $tache['echeance'] === null ? '—' : e(date('d/m/Y', strtotime($tache['echeance']))) ?></td>
+                <td>
+                    <form method="post" action="tache-statut.php">
+                        <input type="hidden" name="id" value="<?= e((string) $tache['id']) ?>">
+                        <select name="statut">
+                            <?php foreach ($libelles_statut as $valeur => $libelle): ?>
+                                <option value="<?= e($valeur) ?>" <?= $valeur === $tache['statut'] ? 'selected' : '' ?>><?= e($libelle) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                        <button type="submit">Changer</button>
+                    </form>
+                </td>
+                <td>
+                    <form method="post" action="tache-supprimer.php">
+                        <input type="hidden" name="id" value="<?= e((string) $tache['id']) ?>">
+                        <button type="submit">Supprimer</button>
+                    </form>
+                </td>
             </tr>
         <?php endforeach; ?>
     </table>
